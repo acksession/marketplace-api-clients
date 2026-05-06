@@ -1,0 +1,28 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "target-sellers-client"
+version = "1.0.0"
+description = "Target Plus Sellers v1 — generated Python client (products, quantities, prices, returns, payments)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "Proprietary" }
+authors = [{ name = "Acksession", email = "engineering@acksession.com" }]
+dependencies = [
+    "certifi>=14.05.14",
+    "six>=1.10",
+    "python-dateutil>=2.5.3",
+    "urllib3>=1.25.3",
+]
+
+[project.urls]
+Homepage = "https://github.com/acksession/marketplace-api-clients"
+Source = "https://github.com/acksession/marketplace-api-clients/tree/main/target/sellers"
+
+[tool.hatch.build.targets.wheel]
+packages = ["target_sellers_client"]
+
+[tool.hatch.build.targets.sdist]
+include = ["target_sellers_client", "README.md"]

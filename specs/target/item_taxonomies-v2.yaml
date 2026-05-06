@@ -1,0 +1,1408 @@
+basePath: /item_taxonomies/v2
+consumes:
+- application/json
+definitions:
+  assignment:
+    example:
+      allow_value_requests: true
+      attribute_id: 140951
+      is_ai_derivable: false
+      max_selections: 1
+      required: false
+      targets:
+      - EXTERNAL
+      taxonomy_id: root
+      value_group_ids:
+      - 140951-all
+    properties:
+      allow_value_requests:
+        description: Indicates user may request additional values
+        type: boolean
+      attribute:
+        properties: &id013
+          attribute_group: &id001
+            $ref: '#/definitions/attribute_group'
+          attribute_level: &id002
+            $ref: '#/definitions/attribute_level'
+          description: &id005
+            description: Informational text for this attribute
+            type: string
+          id: &id006
+            description: Id of the attribute
+            readOnly: true
+            type: string
+          mapped_property: &id009
+            description: Alias for attribute_id
+            type: string
+          name: &id010
+            description: A unique name for the attribute
+            type: string
+          notes: &id011
+            description: A field used by business users to capture business information,
+              such as how the attribute should be used (i.e. "Only use for Apparel"),
+              date of when the attribute was created in PIM, etc.
+            type: string
+          tags:
+            items:
+              type: string
+            type: array
+          type: &id012
+            $ref: '#/definitions/attribute_type'
+        readOnly: true
+        type: object
+      attribute_id:
+        description: ID of the taxonomy to be associated.
+        type: string
+      created: &id003
+        description: Date this resource was created
+        format: date-time
+        readOnly: true
+        type: string
+      created_by: &id004
+        description: ID of user that created this resource
+        readOnly: true
+        type: string
+      id:
+        description: Id of the assignment
+        readOnly: true
+        type: string
+      is_ai_derivable:
+        description: Indicates if this attribute is AI derivable
+        type: boolean
+      item_type_id:
+        description: ID of the item type to be associated.
+        type: string
+      last_modified: &id007
+        description: Date this resource was last modified
+        format: date-time
+        readOnly: true
+        type: string
+      last_modified_by: &id008
+        description: ID of last user to modify this resource
+        readOnly: true
+        type: string
+      max_selections:
+        default: 1
+        description: Maximum number of selections that can be made for a value of
+          type 'list'
+        type: integer
+      priority:
+        description: A number to indicate priority in sorting for this attribute.  The
+          higher the number, the closer to the top of the list.
+        type: integer
+      required:
+        description: Indicates if this attribute is required
+        type: boolean
+      targets:
+        items:
+          $ref: '#/definitions/target'
+        type: array
+      taxonomy:
+        properties: &id020
+          breadcrumbs: &id015
+            description: Taxonomy breadcrumbs.
+            items:
+              $ref: '#/definitions/taxonomy_breadcrumb'
+            readOnly: true
+            type: array
+          id: &id016
+            description: Id of taxonomy
+            readOnly: true
+            type: string
+          name: &id017
+            description: Name of taxonomy node.
+            type: string
+          status: &id018
+            enum: &id014
+            - ACTIVE
+            - PENDING_DELETE
+            - DELETED
+            readOnly: true
+            type: string
+          type: &id019
+            description: Read only type. Should not be included in body of request.
+            enum:
+            - PRODUCT_TYPE
+            - PRODUCT_SUBTYPE
+            - ITEM_TYPE
+            - MERCHANDISE_TYPE
+            type: string
+        readOnly: true
+        type: object
+      taxonomy_id:
+        description: ID of the attribute to be associated.
+        type: string
+      value_group_ids:
+        description: IDs of Value Groups(s) that defines acceptable values for this
+          Attribute. These need to be values in the attribute.
+        items:
+          type: string
+        type: array
+    required:
+    - taxonomy_id
+    - attribute_id
+    - targets
+    type: object
+  assignment_list:
+    description: List of assignment objects
+    items:
+      $ref: '#/definitions/assignment'
+    type: array
+  attribute:
+    properties:
+      attribute_group: *id001
+      attribute_level: *id002
+      created: *id003
+      created_by: *id004
+      description: *id005
+      id: *id006
+      label:
+        description: Text to use as a label for this attribute.
+        type: string
+      last_modified: *id007
+      last_modified_by: *id008
+      mapped_property: *id009
+      maximum_value:
+        description: For a text field, the maximum string length.  For a numeric field,
+          the actual maximum value.
+        type: integer
+      minimum_value:
+        description: For a text field, the minimum string length.  For a numeric field,
+          the actual minimum value.
+        type: integer
+      name: *id010
+      notes: *id011
+      tags:
+        description: 'Use to determine if an attribute can be used for variations(tag:
+          variation eligible).'
+        items:
+          type: string
+        type: array
+      type: *id012
+      value_group_ids:
+        description: IDs of ValueGroup Id(s) that defines acceptable values for this
+          Attribute
+        items:
+          type: string
+        readOnly: true
+        type: array
+    required:
+    - name
+    - type
+    - attribute_group
+    type: object
+  attribute_group:
+    enum:
+    - SELLING
+    - MARKETING
+    - STRATEGIC
+    - CORE
+    - PRICE
+    - TAX
+    - CLAIM
+    - LOGISTICS
+    - NONRETAIL
+    example: SELLING
+    type: string
+  attribute_level:
+    enum:
+    - GROUP
+    - BUYABLE
+    example: GROUP
+    type: string
+  attribute_list:
+    description: List of attribute objects
+    items:
+      $ref: '#/definitions/attribute'
+    type: array
+  attribute_summary:
+    properties: *id013
+    type: object
+  attribute_type:
+    enum:
+    - INTEGER
+    - NUMBER
+    - TEXT
+    - VALUE
+    - MEASURE
+    example: VALUE
+    type: string
+  attribute_value:
+    properties:
+      created: *id003
+      created_by: *id004
+      description:
+        description: Description for this attribute value
+        type: string
+      id:
+        description: Id of the attribute value
+        readOnly: true
+        type: string
+      last_modified: *id007
+      last_modified_by: *id008
+      name:
+        description: Name of this value. Ex for attribute color value name would be
+          Blue
+        type: string
+      notes:
+        description: Notes for this attribute value
+        type: string
+      synonyms:
+        description: List of terms that are synonyms for this value. For example,
+          "crimson" as a synonym for "red"
+        items:
+          type: string
+        type: array
+    required:
+    - name
+    type: object
+  attribute_value_list:
+    description: List of attribute value objects
+    items:
+      $ref: '#/definitions/attribute_value'
+    type: array
+  audited_resource:
+    properties:
+      created: *id003
+      created_by: *id004
+      last_modified: *id007
+      last_modified_by: *id008
+    type: object
+  error_response:
+    properties:
+      errors:
+        description: List of specific errors in this request
+        items:
+          description: Error details
+          type: string
+        type: array
+      message:
+        description: Error message
+        type: string
+    type: object
+  item:
+    properties:
+      brand:
+        description: Brand of the item
+        type: string
+      class_id:
+        description: Id of the item's class
+        type: string
+      class_name:
+        description: Name of the item's class
+        type: string
+      color:
+        description: Item's color
+        type: string
+      department_id:
+        description: Id of the item's department
+        type: string
+      department_name:
+        description: Name of the item's department
+        type: string
+      guest_facing_brand:
+        description: Brand of the item displayed to the guest
+        type: string
+      item_status:
+        description: Name of the item's status
+        type: string
+      item_status_code:
+        description: Code of the item's status
+        type: string
+      item_type:
+        description: Id of the item's item type
+        type: string
+      item_type_category:
+        description: category of the item's item type
+        type: string
+      item_type_name:
+        description: Name of the item's item type
+        type: string
+      launch_date:
+        description: Date the item is launched
+        format: date-time
+        type: string
+      manufacturer:
+        description: Manufacturer of the item
+        type: string
+      merch_type_attributes:
+        description: List of items merch type attributes
+        items:
+          $ref: '#/definitions/merch_type_attribute'
+        type: array
+      merch_type_id:
+        description: Id of the item's merch type
+        type: string
+      merch_type_name:
+        description: Name of the item's merch type
+        type: string
+      parent_sku:
+        description: SKU of the item's parent
+        type: string
+      primary_fulfillment_location_code:
+        description: Location code of the item's primary fulfillment
+        type: string
+      product_group_id:
+        description: Id of the item's product group
+        type: string
+      product_group_name:
+        description: Name of the item's product group
+        type: string
+      product_long_description:
+        description: Description of the item
+        type: string
+      product_subtype_id:
+        description: Id of the item's product subtype
+        type: string
+      product_subtype_name:
+        description: Name of the item's product subtype
+        type: string
+      product_title:
+        description: Title of the item
+        type: string
+      published:
+        description: Indicates if the item is published
+        type: boolean
+      relationship_type:
+        description: Relationship type of the item
+        type: string
+      release_date:
+        description: Date this item was released
+        format: date-time
+        type: string
+      scheduled_launch_date:
+        description: Date the item is scheduled to be launched
+        format: date-time
+        type: string
+      size:
+        description: Item's size
+        type: string
+      street_date:
+        description: Street date for the item
+        format: date-time
+        type: string
+      tcin:
+        description: TCIN of the item
+        type: string
+      upcs:
+        description: List of item's UPCs
+        items:
+          description: UPC
+          type: string
+        type: array
+    type: object
+  item_list:
+    description: List of item objects
+    items:
+      $ref: '#/definitions/item'
+    type: array
+  merch_type_attribute:
+    description: The merchandise attribute and value
+    properties:
+      id:
+        description: id for the merch type attribute
+        type: string
+      name:
+        description: name for the merch type attribute
+        type: string
+      unit_of_measure:
+        description: unit of measure for the merch type attribute if applicable
+        type: string
+      value:
+        description: name for the merch type attribute value
+        type: string
+      value_id:
+        description: id for the merch type attribute value
+        type: string
+    type: object
+  request_source:
+    enum:
+    - LAUNCHPAD
+    - MARKETPLACE
+    example: LAUNCHPAD
+    type: string
+  request_status:
+    enum:
+    - INITIATED
+    - INPROGRESS
+    - APPROVED
+    - DENIED
+    example: INITIATED
+    type: string
+  status:
+    enum: *id014
+    type: string
+  target:
+    default: INTERNAL
+    description: Indicates if the taxonomy is internal to Target or external. An assignment
+      can have only 1 target.
+    enum:
+    - INTERNAL
+    - EXTERNAL
+    example: INTERNAL
+    type: string
+  taxonomy:
+    properties:
+      breadcrumbs: *id015
+      child_count:
+        description: Number of taxonomy resources with this resource's ID as their
+          parent_id.
+        readOnly: true
+        type: integer
+      class_id:
+        description: Class ID assignment
+        type: string
+      created: *id003
+      created_by: *id004
+      department_id:
+        description: Department ID assignment
+        type: string
+      description:
+        type: string
+      id: *id016
+      last_modified: *id007
+      last_modified_by: *id008
+      name: *id017
+      notes:
+        description: Notes for this taxonomy
+        type: string
+      parent_id:
+        description: ID of parent of this taxonomy.
+        type: string
+      replacement_id:
+        description: Indicates the replacement taxonomy for those in PENDING_DELETE
+          state.
+        readOnly: true
+        type: string
+      status: *id018
+      synonyms:
+        items:
+          type: string
+        type: array
+      targets:
+        items:
+          $ref: '#/definitions/target'
+        type: array
+      type: *id019
+    required:
+    - name
+    - type
+    type: object
+  taxonomy_breadcrumb:
+    properties:
+      id: *id016
+      name: *id017
+      status: *id018
+      type: *id019
+    type: object
+  taxonomy_list:
+    description: List of taxonomy objects
+    items:
+      $ref: '#/definitions/taxonomy'
+    type: array
+  taxonomy_summary:
+    properties: *id020
+    type: object
+  tcin_info:
+    description: Information of the TCIN
+    properties:
+      tcin:
+        description: tcin
+        type: string
+      title:
+        description: title of the TCIN
+        type: string
+      vendor_description:
+        description: vendor description of the TCIN
+        type: string
+    type: object
+  value_group:
+    description: A re-usable grouping of attribute value id
+    properties:
+      id:
+        description: Id for the value list
+        readOnly: true
+        type: string
+      name:
+        description: Displayed name for the value list (i.e. Big and Tall)
+        type: string
+      value_ids:
+        description: List of attribute value ids for this group.
+        items:
+          type: string
+        type: array
+    required:
+    - name
+    type: object
+  value_group_list:
+    description: List of attribute value groups
+    items:
+      $ref: '#/definitions/value_group'
+    type: array
+  value_group_update:
+    description: Used to create or update a ValueGroup.
+    properties:
+      deleted_value_ids:
+        description: List of attribute value ids to delete from the group.
+        items:
+          type: string
+        type: array
+      name:
+        description: Displayed name for the value group (i.e. Big and Tall)
+        type: string
+      related_attribute:
+        description: Id for the related attribute
+        type: string
+      related_attribute_value:
+        description: Id for the related attribute value
+        type: string
+      value_ids:
+        description: List of attribute value ids to add to the group.
+        items:
+          type: string
+        type: array
+    required:
+    - name
+    type: object
+  value_request:
+    description: MTA value request
+    properties:
+      attribute_id:
+        description: id of the Merch type attribute
+        type: string
+      attribute_name:
+        description: name of the merch type attribute
+        readOnly: true
+        type: string
+      comment:
+        description: comments from user related to the value request
+        type: string
+      created:
+        description: Date this resource was created
+        format: date-time
+        readOnly: true
+        type: string
+      created_by:
+        description: User ID that is sent in the create request
+        readOnly: true
+        type: string
+      id:
+        description: Id for the value request
+        readOnly: true
+        type: string
+      item_type_id:
+        description: id of the item type associated to the value request
+        type: string
+      item_type_name:
+        description: name of the item type associated to the value request
+        readOnly: true
+        type: string
+      last_modified:
+        description: Date this resource was last modified
+        format: date-time
+        readOnly: true
+        type: string
+      last_modified_by:
+        description: ID of last user to modify this resource
+        readOnly: true
+        type: string
+      merch_type_id:
+        description: id of the merchandise type associated to the value request
+        type: string
+      merch_type_name:
+        description: name of the merchandise type associated to the value request
+        readOnly: true
+        type: string
+      product_subtype_id:
+        description: id of the product subtype associated to the value request
+        type: string
+      product_subtype_name:
+        description: name of the product subtype
+        readOnly: true
+        type: string
+      product_type_id:
+        description: id of the product type associated to the value request
+        type: string
+      product_type_name:
+        description: name of the product type
+        readOnly: true
+        type: string
+      request_source:
+        $ref: '#/definitions/request_source'
+      request_status:
+        $ref: '#/definitions/request_status'
+        default: INITIATED
+      requested_value:
+        description: new MTA value that is requested
+        type: string
+      status_comment:
+        description: status comment
+        type: string
+      tcin_info:
+        description: tcin info associated to the value request
+        items:
+          $ref: '#/definitions/tcin_info'
+        type: array
+      url:
+        description: url
+        type: string
+      vendor_id:
+        description: id of the vendor who created the value request
+        type: string
+    required:
+    - item_type_id
+    - merch_type_id
+    - attribute_id
+    - requested_value
+    type: object
+  value_request_list:
+    description: List of attribute value requests
+    items:
+      $ref: '#/definitions/value_request'
+    type: array
+  value_request_update:
+    description: Used to create or update a MTA ValueRequest.
+    properties:
+      attribute_id:
+        description: id of the Merch type attribute
+        type: string
+      comment:
+        description: comments from user related to the value request
+        type: string
+      item_type_id:
+        description: id of the item type associated to the value request
+        type: string
+      merch_type_id:
+        description: id of the merchandise type associated to the value request
+        type: string
+      product_subtype_id:
+        description: id of the product subtype associated to the value request
+        type: string
+      product_type_id:
+        description: id of the product type associated to the value request
+        type: string
+      request_source:
+        $ref: '#/definitions/request_source'
+      request_status:
+        $ref: '#/definitions/request_status'
+        default: INITIATED
+      requested_value:
+        description: new MTA value that is requested
+        type: string
+      status_comment:
+        description: status comment
+        type: string
+      tcin_info:
+        description: tcin info associated to the value request
+        items:
+          $ref: '#/definitions/tcin_info'
+        type: array
+      url:
+        description: url
+        type: string
+      vendor_id:
+        description: id of the vendor who created the value request
+        type: string
+    required:
+    - item_type_id
+    - merch_type_id
+    - attribute_id
+    - requested_value
+    type: object
+host: api.target.com
+info:
+  description: Nexus API for Product taxonomy and assignments. POST, PUT, and DELETE
+    operations require membership in APP-OAUTH2-NEX-SuperUser or APP-OAUTH2-NEX-Admin.
+    For value requests API, POST operations require membership in APP-NEX-VAL-REQ
+  title: item_taxonomies-v2
+  version: 2.0.0
+parameters:
+  api_key:
+    description: developer.target.com API key
+    in: header
+    name: x-api-key
+    required: true
+    type: string
+  assignment:
+    description: Assignment object
+    in: body
+    name: assignment
+    required: true
+    schema:
+      $ref: '#/definitions/assignment'
+  assignment_id:
+    description: ID for the assignment
+    in: path
+    name: assignment_id
+    required: true
+    type: string
+  attribute:
+    description: attribute object
+    in: body
+    name: attribute
+    required: true
+    schema:
+      $ref: '#/definitions/attribute'
+  attribute_group_query:
+    description: filter by attribute group
+    enum:
+    - SELLING
+    - CORE
+    - TAX
+    - CLAIM
+    - LOGISTICS
+    - NONRETAIL
+    in: query
+    name: attribute_group
+    required: false
+    type: string
+  attribute_id:
+    description: ID for the attribute
+    in: path
+    name: attribute_id
+    required: true
+    type: string
+  attribute_id_query:
+    description: Id of Attribute
+    in: query
+    name: attribute_id
+    required: false
+    type: string
+  attribute_value:
+    description: attribute value object
+    in: body
+    name: attribute_value
+    required: true
+    schema:
+      $ref: '#/definitions/attribute_value'
+  attribute_value_id:
+    description: ID for the attribute value
+    in: path
+    name: attribute_value_id
+    required: true
+    type: string
+  authorization:
+    description: Authentication token in the form of a bearer token (e.g. Bearer your_token_here)
+    in: header
+    name: Authorization
+    required: true
+    type: string
+  depth_query:
+    default: 1
+    description: number of child levels to return in the taxonomy tree. A parent_id
+      must be provided if the depth is greater than 1.
+    in: query
+    name: depth
+    required: false
+    type: integer
+  include_aliases_query:
+    in: query
+    name: include_aliases
+    required: false
+    type: boolean
+  item_type_id_query:
+    description: Id of Item type
+    in: query
+    name: item_type_id
+    required: false
+    type: string
+  mapped_property_query:
+    description: filter by mapped_property
+    in: query
+    name: mapped_property
+    required: false
+    type: string
+  name_query:
+    description: Filter by name
+    in: query
+    name: name
+    required: false
+    type: string
+  name_search_type_query:
+    default: CONTAINS
+    description: name regex search type of starts with vs contains.
+    enum:
+    - CONTAINS
+    - STARTS_WITH
+    in: query
+    name: name_search_type
+    required: false
+    type: string
+  page:
+    default: 1
+    description: Page number
+    in: query
+    name: page
+    required: false
+    type: integer
+  parent_id_query:
+    description: get taxonomies by parent_id
+    in: query
+    name: parent_id
+    required: false
+    type: string
+  per_page:
+    default: 10
+    description: Page size
+    in: query
+    name: per_page
+    required: false
+    type: integer
+  product_subtype_id_query:
+    description: get value requests by product subtype
+    in: query
+    name: product_subtype_id
+    required: false
+    type: string
+  product_type_id_query:
+    description: get value requests by product type
+    in: query
+    name: product_type_id
+    required: false
+    type: string
+  replacement_id_query:
+    description: Filter by replacement id.
+    in: query
+    name: replacement_id
+    required: false
+    type: string
+  request_source_query:
+    description: get value requests by requested source
+    in: query
+    name: request_source
+    required: false
+    type: string
+  sort:
+    description: Sorts in format field_name.asc|dsc ex. sort=display_name.asc,description.dsc
+      or in the format field_name(asc|desc) ex. sort=display_name(asc)
+    in: query
+    name: sort
+    required: false
+    type: string
+  source_id:
+    description: ID for the object to create a copy of
+    in: query
+    name: source_id
+    required: false
+    type: string
+  status_query:
+    default: ACTIVE, PENDING_DELETE
+    description: Filter by status
+    in: query
+    name: status
+    required: false
+    type: string
+  target_query:
+    description: Filter by target.
+    in: query
+    name: target
+    required: false
+    type: string
+  target_values_query:
+    description: Filter by target. Both attribute_id and taxonomy_id are required
+      if you wish to find values by target.
+    in: query
+    name: target
+    required: false
+    type: string
+  taxonomy:
+    description: taxonomy object
+    in: body
+    name: taxonomy
+    required: true
+    schema:
+      $ref: '#/definitions/taxonomy'
+  taxonomy_id:
+    description: ID for the taxonomy
+    in: path
+    name: taxonomy_id
+    required: true
+    type: string
+  taxonomy_id_query:
+    description: Id of Taxomomy
+    in: query
+    name: taxonomy_id
+    required: false
+    type: string
+  taxonomy_id_values_query:
+    description: Id of Taxomomy. Attribute Id is required if taxonomy Id is provided.
+    in: query
+    name: taxonomy_id
+    required: false
+    type: string
+  taxonomy_ids_query:
+    description: Filter by one or more taxonomy IDs
+    in: query
+    name: id
+    required: false
+    type: string
+  tcin:
+    description: Tcin for item to get
+    in: path
+    name: tcin
+    required: true
+    type: string
+  type_query:
+    description: Filter by type
+    in: query
+    name: type
+    required: false
+    type: string
+  value_group:
+    description: attribute value group object
+    in: body
+    name: value_group
+    required: true
+    schema:
+      $ref: '#/definitions/value_group_update'
+  value_group_id:
+    description: ID for the attribute value group
+    in: path
+    name: value_group_id
+    required: true
+    type: string
+  value_group_id_query:
+    description: Id of an attribute value group.
+    in: query
+    name: value_group_id
+    required: false
+    type: string
+  value_id_query:
+    description: Id of an attribute value
+    in: query
+    name: value_id
+    required: false
+    type: string
+  value_request:
+    description: attribute value request object
+    in: body
+    name: value_request
+    required: true
+    schema:
+      $ref: '#/definitions/value_request_update'
+  value_request_id:
+    description: ID for the attribute value request
+    in: path
+    name: value_request_id
+    required: true
+    type: string
+  value_request_status_query:
+    description: get value requests by status
+    in: query
+    name: value_request_status
+    required: false
+    type: string
+  vendor_id_query:
+    description: get value requests by vendor_id
+    in: query
+    name: vendor_id
+    required: false
+    type: string
+paths:
+  /assignments:
+    get:
+      description: Get assignments for criteria. Requests must include either taxonomy_id
+        or attribute_id.
+      parameters:
+      - $ref: '#/parameters/attribute_id_query'
+      - $ref: '#/parameters/taxonomy_id_query'
+      - $ref: '#/parameters/item_type_id_query'
+      - $ref: '#/parameters/value_group_id_query'
+      - $ref: '#/parameters/target_query'
+      - $ref: '#/parameters/attribute_group_query'
+      - $ref: '#/parameters/page'
+      - $ref: '#/parameters/per_page'
+      - $ref: '#/parameters/sort'
+      - $ref: '#/parameters/api_key'
+      responses:
+        200:
+          description: Returned successfully.
+          headers:
+            Link: &id023
+              description: Links for the first, next, prev, and last pages relative
+                to the request.
+              type: string
+            X-Total-Count: &id024
+              description: Count of total results
+              type: integer
+          schema:
+            $ref: '#/definitions/assignment_list'
+        400: &id021
+          description: Request is invalid. See response body for details.
+          schema:
+            $ref: '#/definitions/error_response'
+        500: &id022
+          description: An internal error caused the request to fail. Contact support
+            for help.
+          schema:
+            $ref: '#/definitions/error_response'
+      summary: Get assignments
+      tags:
+      - Assignment
+      x-expected_tps: '20'
+      x-incident_priority: P4
+      x-response_time_sla: 100ms
+      x-success_http_code: '200'
+  /assignments/{assignment_id}:
+    get:
+      description: Get assignment by id.
+      parameters:
+      - $ref: '#/parameters/assignment_id'
+      - $ref: '#/parameters/api_key'
+      responses:
+        200: &id026
+          description: Returned successfully.
+          schema:
+            $ref: '#/definitions/assignment'
+        400: *id021
+        404: &id025
+          description: The resource could not be found at this location.
+          schema:
+            $ref: '#/definitions/error_response'
+        500: *id022
+      summary: Get assignment by id
+      tags:
+      - Assignment
+      x-expected_tps: '20'
+      x-incident_priority: P3
+      x-response_time_sla: 100ms
+      x-success_http_code: '200'
+  /attribute_values:
+    get:
+      description: Search attribute values by criteria.
+      parameters:
+      - $ref: '#/parameters/attribute_id_query'
+      - $ref: '#/parameters/taxonomy_id_values_query'
+      - $ref: '#/parameters/name_query'
+      - $ref: '#/parameters/name_search_type_query'
+      - $ref: '#/parameters/target_values_query'
+      - $ref: '#/parameters/value_group_id_query'
+      - $ref: '#/parameters/page'
+      - $ref: '#/parameters/per_page'
+      - $ref: '#/parameters/sort'
+      - $ref: '#/parameters/api_key'
+      responses:
+        200:
+          description: Returned successfully.
+          headers:
+            Link: *id023
+            X-Total-Count: *id024
+          schema:
+            $ref: '#/definitions/attribute_value_list'
+        400: *id021
+        500: *id022
+      summary: Search attribute values by criteria
+      tags:
+      - AttributeValue
+      x-expected_tps: '20'
+      x-incident_priority: P3
+      x-response_time_sla: 100ms
+      x-success_http_code: '200'
+  /attribute_values/{attribute_value_id}:
+    get:
+      description: Get attribute value by id.
+      parameters:
+      - $ref: '#/parameters/attribute_value_id'
+      - $ref: '#/parameters/api_key'
+      responses:
+        200: &id028
+          description: Returned successfully.
+          schema:
+            $ref: '#/definitions/attribute_value'
+        400: *id021
+        404: *id025
+        500: *id022
+      summary: Get attribute value by id
+      tags:
+      - AttributeValue
+      x-expected_tps: '20'
+      x-incident_priority: P3
+      x-response_time_sla: 100ms
+      x-success_http_code: '200'
+  /attributes:
+    get:
+      description: Fetch attributes for given criteria
+      parameters:
+      - $ref: '#/parameters/name_query'
+      - $ref: '#/parameters/name_search_type_query'
+      - $ref: '#/parameters/type_query'
+      - $ref: '#/parameters/attribute_group_query'
+      - $ref: '#/parameters/value_group_id_query'
+      - $ref: '#/parameters/mapped_property_query'
+      - $ref: '#/parameters/page'
+      - $ref: '#/parameters/per_page'
+      - $ref: '#/parameters/sort'
+      - $ref: '#/parameters/api_key'
+      responses:
+        200:
+          description: Returned successfully.
+          headers:
+            Link: *id023
+            X-Total-Count: *id024
+          schema:
+            $ref: '#/definitions/attribute_list'
+        400: *id021
+        500: *id022
+      summary: Get attributes
+      tags:
+      - Attribute
+      x-expected_tps: '20'
+      x-incident_priority: P3
+      x-response_time_sla: 500ms
+      x-success_http_code: '200'
+  /attributes/{attribute_id}:
+    get:
+      description: Get attribute by id.
+      parameters:
+      - $ref: '#/parameters/attribute_id'
+      - $ref: '#/parameters/api_key'
+      responses:
+        200: &id027
+          description: Returned successfully.
+          schema:
+            $ref: '#/definitions/attribute'
+        400: *id021
+        404: *id025
+        500: *id022
+      summary: Get attribute by id
+      tags:
+      - Attribute
+      x-expected_tps: '20'
+      x-incident_priority: P3
+      x-response_time_sla: 100ms
+      x-success_http_code: '200'
+  /items:
+    get:
+      description: Fetch items for given criteria at least one of taxonomy_id, attribute_id
+        or value_id is required.
+      parameters:
+      - $ref: '#/parameters/taxonomy_id_query'
+      - $ref: '#/parameters/attribute_id_query'
+      - $ref: '#/parameters/value_id_query'
+      - $ref: '#/parameters/page'
+      - $ref: '#/parameters/per_page'
+      - $ref: '#/parameters/api_key'
+      responses:
+        200:
+          description: Returned successfully.
+          headers:
+            Link: *id023
+            X-Total-Count: *id024
+          schema:
+            $ref: '#/definitions/item_list'
+        400: *id021
+        500: *id022
+      summary: Get items
+      tags:
+      - Item
+      x-expected_tps: '20'
+      x-incident_priority: P3
+      x-response_time_sla: 500ms
+      x-success_http_code: '200'
+  /items/{tcin}:
+    get:
+      description: Get item by tcin.
+      parameters:
+      - $ref: '#/parameters/tcin'
+      - $ref: '#/parameters/api_key'
+      responses:
+        200: &id029
+          description: Returned successfully.
+          schema:
+            $ref: '#/definitions/item'
+        400: *id021
+        404: *id025
+        500: *id022
+      summary: Get item by tcin
+      tags:
+      - Item
+      x-expected_tps: '20'
+      x-incident_priority: P3
+      x-response_time_sla: 100ms
+      x-success_http_code: '200'
+  /taxonomies:
+    get:
+      description: Retrieve all taxonomy or filter by name, type or target.
+      parameters:
+      - $ref: '#/parameters/name_query'
+      - $ref: '#/parameters/name_search_type_query'
+      - $ref: '#/parameters/type_query'
+      - $ref: '#/parameters/target_query'
+      - $ref: '#/parameters/replacement_id_query'
+      - $ref: '#/parameters/taxonomy_ids_query'
+      - $ref: '#/parameters/parent_id_query'
+      - $ref: '#/parameters/depth_query'
+      - $ref: '#/parameters/status_query'
+      - $ref: '#/parameters/page'
+      - $ref: '#/parameters/per_page'
+      - $ref: '#/parameters/sort'
+      - $ref: '#/parameters/api_key'
+      responses:
+        200:
+          description: Returned successfully.
+          headers:
+            Link: *id023
+            X-Total-Count: *id024
+          schema:
+            $ref: '#/definitions/taxonomy_list'
+        400: *id021
+        500: *id022
+      summary: Get taxonomies
+      tags:
+      - Taxonomy
+      x-expected_tps: '20'
+      x-incident_priority: P3
+      x-response_time_sla: 500ms
+      x-success_http_code: '200'
+  /taxonomies/{taxonomy_id}:
+    get:
+      description: Get taxonomy by id.
+      parameters:
+      - $ref: '#/parameters/taxonomy_id'
+      - $ref: '#/parameters/api_key'
+      responses:
+        200: &id030
+          description: Returned successfully.
+          schema:
+            $ref: '#/definitions/taxonomy'
+        400: *id021
+        404: *id025
+        500: *id022
+      summary: Get taxonomy by id
+      tags:
+      - Taxonomy
+      x-expected_tps: '20'
+      x-incident_priority: P3
+      x-response_time_sla: 100ms
+      x-success_http_code: '200'
+  /value_groups:
+    get:
+      description: Get attribute value groups.
+      parameters:
+      - $ref: '#/parameters/attribute_id_query'
+      - $ref: '#/parameters/taxonomy_id_query'
+      - $ref: '#/parameters/target_query'
+      - $ref: '#/parameters/name_query'
+      - $ref: '#/parameters/name_search_type_query'
+      - $ref: '#/parameters/include_aliases_query'
+      - $ref: '#/parameters/value_id_query'
+      - $ref: '#/parameters/page'
+      - $ref: '#/parameters/per_page'
+      - $ref: '#/parameters/sort'
+      - $ref: '#/parameters/api_key'
+      responses:
+        200:
+          description: Returned successfully.
+          headers:
+            Link: *id023
+            X-Total-Count: *id024
+          schema:
+            $ref: '#/definitions/value_group_list'
+        400: *id021
+        500: *id022
+      summary: Get attribute value groups
+      tags:
+      - ValueGroup
+      x-expected_tps: '20'
+      x-incident_priority: P4
+      x-response_time_sla: 100ms
+      x-success_http_code: '200'
+  /value_groups/{value_group_id}:
+    get:
+      description: Get attribute value group by id.
+      parameters:
+      - $ref: '#/parameters/value_group_id'
+      - $ref: '#/parameters/api_key'
+      responses:
+        200: &id031
+          description: Returned successfully.
+          schema:
+            allOf:
+            - $ref: '#/definitions/value_group'
+            - properties:
+                related_attribute:
+                  description: Id for the related attribute
+                  type: string
+                related_attribute_value:
+                  description: Id for the related attribute value
+                  type: string
+              type: object
+        400: *id021
+        404: *id025
+        500: *id022
+      summary: Get attribute value group by id
+      tags:
+      - ValueGroup
+      x-expected_tps: '20'
+      x-incident_priority: P3
+      x-response_time_sla: 100ms
+      x-success_http_code: '200'
+produces:
+- application/json
+schemes:
+- https
+swagger: '2.0'
+tags:
+- description: Structural elements for the product taxonomy
+  name: Taxonomy
+- description: Attribute definitions
+  name: Attribute
+- description: Attribute value definitions
+  name: AttributeValue
+- description: Defines a subset of attribute values
+  name: ValueGroup
+- description: Taxonomy and attribute association forms assignment
+  name: Assignment
+- description: Items associated with taxonomy and attributes
+  name: Item
+x-assignment_responses:
+  200: *id026
+  400: *id021
+  500: *id022
+x-attribute_responses:
+  200: *id027
+  400: *id021
+  500: *id022
+x-attribute_value_responses:
+  200: *id028
+  400: *id021
+  500: *id022
+x-auth-error-responses:
+  401:
+    description: Correct credentials were not provided.
+    schema:
+      $ref: '#/definitions/error_response'
+  403:
+    description: This action is forbidden.
+    schema:
+      $ref: '#/definitions/error_response'
+x-item_responses:
+  200: *id029
+  400: *id021
+  500: *id022
+x-list-response-headers:
+  headers:
+    Link: *id023
+    X-Total-Count: *id024
+x-standard-error-responses:
+  400: *id021
+  500: *id022
+x-standard-get-responses:
+  400: *id021
+  404: *id025
+  500: *id022
+x-taxonomy_responses:
+  200: *id030
+  400: *id021
+  500: *id022
+x-value_group_responses:
+  200: *id031
+  400: *id021
+  500: *id022
+x-value_request_responses:
+  200:
+    description: Returned successfully.
+    schema:
+      $ref: '#/definitions/value_request'
+  400: *id021
+  500: *id022

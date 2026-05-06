@@ -1,0 +1,1417 @@
+components:
+  examples:
+    OrderLineRequest:
+      value:
+        cancellation_reason: CUSTOMER_RETURNED_ITEM
+        order_line_statuses:
+        - quantity: 1
+          status: CANCELED
+        - quantity: 2
+          status: SHIPPED
+  headers:
+    Link:
+      description: Page link values delimited by a comma. Possible rel values are
+        next, last, first, prev.
+      schema:
+        type: string
+    X-Total-Count:
+      description: Count of total results
+      schema:
+        type: integer
+  parameters:
+    api_key:
+      description: developer.target.com API key
+      in: header
+      name: x-api-key
+      required: true
+      schema:
+        type: string
+    order_date_query:
+      description: 'Filter by order_date range using ISO 8601 time interval format:
+        start/end. Example: 2017-02-04T12:34:45Z/2017-02-03T12:34:45Z. If start or
+        end are not included then start of time and end of time are used, respectively.'
+      in: query
+      name: order_date
+      required: false
+      schema:
+        type: string
+    order_id:
+      description: ID for the order
+      in: path
+      name: order_id
+      required: true
+      schema:
+        example: 10005132000021-000000021
+        type: string
+    order_id_query:
+      description: Filter by order id
+      in: query
+      name: order_id
+      required: false
+      schema:
+        example: 10005132000021-000000021
+        type: string
+    order_line_id:
+      description: ID for the order line
+      in: path
+      name: order_line_id
+      required: true
+      schema:
+        example: '1'
+        type: string
+    order_number_query:
+      description: Filter by order number
+      in: query
+      name: order_number
+      required: false
+      schema:
+        example: '10005132000021'
+        type: string
+    order_requested_shipment_date_query:
+      description: 'Filter orders by requested shipment date using using ISO 8601
+        time interval format: start/end. Example: 2017-02-04T12:34:45Z/2017-02-03T12:34:45Z.
+        If start or end are not included then start of time and end of time are used,
+        respectively.'
+      in: query
+      name: requested_shipment_date
+      required: false
+      schema:
+        example: 2022-05-06 19:34:01.963000+00:00
+        type: string
+    order_status:
+      description: Match the status of the order
+      in: query
+      name: order_status
+      required: false
+      schema:
+        items:
+          enum:
+          - PENDING
+          - RELEASED_FOR_SHIPMENT
+          - ACKNOWLEDGED_BY_SELLER
+          - PARTIALLY_SHIPPED
+          - SHIPPED
+          - CANCELED
+          - REFUNDED
+          example: ACKNOWLEDGED_BY_SELLER
+          type: string
+        type: array
+    orders_query:
+      description: Search within ID, ship advice number, and order number.
+      in: query
+      name: q
+      required: false
+      schema:
+        type: string
+    page:
+      description: Pagination - Which page of results currently returned
+      in: query
+      name: page
+      required: false
+      schema:
+        default: 1
+        type: integer
+    per_page:
+      description: 'Pagination - How many per page to return (default: 10)'
+      in: query
+      name: per_page
+      required: false
+      schema:
+        default: 10
+        type: integer
+    seller_id:
+      description: ID for the seller
+      in: path
+      name: seller_id
+      required: true
+      schema:
+        example: 5d9b63230b782d009720a6cb
+        type: string
+    seller_id_query:
+      description: ID for the seller
+      in: query
+      name: seller_id
+      required: false
+      schema:
+        example: 5f4fbd4c8e2c1e7428dc1611
+        type: string
+    seller_token:
+      description: Unique token for a seller; used to interact with Target externally
+      in: header
+      name: x-seller-token
+      required: true
+      schema:
+        type: string
+    ship_advice_number:
+      description: Ship advice number
+      in: query
+      name: ship_advice_number
+      required: false
+      schema:
+        example: '000000021'
+        type: string
+    ship_node_id:
+      description: ID for the ship node
+      in: query
+      name: ship_node_id
+      required: false
+      schema:
+        example: NY9G
+        type: string
+    shipping_method_id:
+      description: ID for the shipping method
+      in: path
+      name: shipping_method_id
+      required: true
+      schema:
+        example: 5d9b63230b782d009720a6cb
+        type: string
+    sort:
+      description: Sorts in format field_name.asc|dsc ex. sort=display_name.asc,description.dsc
+        or in the format field_name(asc|desc) ex. sort=created(asc).
+      in: query
+      name: sort
+      required: false
+      schema:
+        example: order_number.asc
+        type: string
+    tcin:
+      description: Limit by Target Corporation Item Number (TCIN)
+      in: query
+      name: tcin
+      required: false
+      schema:
+        example: '12345678'
+        type: string
+    x_seller_id:
+      description: Unique ID for a seller
+      in: header
+      name: x-seller-id
+      required: true
+      schema:
+        type: string
+  responses:
+    400:
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/error_response'
+      description: Request is invalid. See response body for details.
+    401:
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/error_response'
+      description: Correct credentials were not provided.
+    403:
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/error_response'
+      description: This action is forbidden.
+    404:
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/error_response'
+      description: The resource could not be found at this location.
+    500:
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/error_response'
+      description: An internal error caused the request to fail. Contact support for
+        help.
+  schemas:
+    audited_resource:
+      properties:
+        created:
+          description: Date this resource was created
+          example: 2022-05-04 05:00:00+00:00
+          format: date-time
+          readOnly: true
+          type: string
+        created_by:
+          description: ID of user that created this resource
+          example: steve.smith@target.com
+          readOnly: true
+          type: string
+        last_modified:
+          description: Date this resource was last modified
+          example: 2022-05-07 05:13:24.123000+00:00
+          format: date-time
+          readOnly: true
+          type: string
+        last_modified_by:
+          description: ID of last user to modify this resource
+          example: steve.smith@target.com
+          readOnly: true
+          type: string
+      type: object
+    bulk_order_fulfillment_response:
+      description: Bulk response containing order fulfillments
+      properties:
+        results:
+          description: List of order fulfillmets
+          items:
+            $ref: '#/components/schemas/order_fulfillment_response'
+          type: array
+      type: object
+    bulk_order_fulfillments_create_request:
+      description: Bulk request containing order fulfillments
+      properties:
+        items:
+          description: List of order fulfillmets
+          items:
+            $ref: '#/components/schemas/order_fulfillment_create'
+          type: array
+      type: object
+    bulk_order_fulfillments_update_request:
+      description: Bulk request containing order fulfillments
+      properties:
+        items:
+          description: List of order fulfillmets
+          items:
+            $ref: '#/components/schemas/order_fulfillment_update'
+          type: array
+      type: object
+    cancellation_reason:
+      description: Reason for a cancellation
+      enum:
+      - OTHER
+      - GENERAL_ADJUSTMENT
+      - ITEM_NOT_AVAILABLE
+      - CUSTOMER_RETURNED_ITEM
+      - COULD_NOT_SHIP
+      - ALTERNATE_ITEM_PROVIDED
+      - BUYER_CANCELED
+      - CUSTOMER_EXCHANGE
+      - MERCHANDISE_NOT_RECEIVED
+      - SHIPPING_ADDRESS_UNDELIVERABLE
+      type: string
+    contact_info:
+      properties:
+        address1:
+          description: Physical mailing address
+          example: 1000 Nicollet Mall
+          type: string
+        address2:
+          description: Physical mailing address 2
+          example: Suite 100
+          type: string
+        city:
+          description: City
+          example: Minneapolis
+          type: string
+        country_code:
+          description: ISO 3166-1 alpha-2 country code
+          example: US
+          type: string
+        first_name:
+          description: First name
+          example: Steve
+          type: string
+        last_name:
+          description: Last name
+          example: Smith
+          type: string
+        phone_numbers:
+          description: List of phone numbers. At least one must be a MOBILE number.
+          items:
+            $ref: '#/components/schemas/phone_number'
+          type: array
+        postal_code:
+          description: Mailing code
+          example: '55403'
+          type: string
+        state:
+          description: State or province abbreviation
+          example: MN
+          type: string
+      type: object
+    error_response:
+      properties:
+        errors:
+          description: List of specific errors in this request
+          items:
+            description: Error details
+            example: You are not allowed to do this action.
+            type: string
+          type: array
+        message:
+          description: Error message
+          example: Error
+          type: string
+      type: object
+    order:
+      allOf:
+      - $ref: '#/components/schemas/order_status_object'
+      - properties:
+          currency:
+            description: Currency used (USD,EUR... ISO 4217)
+            enum:
+            - USD
+            - GBP
+            - YEN
+            example: USD
+            type: string
+          distribution_center_id:
+            description: DC the package was shipped from
+            example: f7mzzr
+            type: string
+          id:
+            description: Internal order ID composed of order number - ship advice
+              number
+            example: 1028521085032-1635740801
+            readOnly: true
+            type: string
+          level_of_service:
+            description: Service level (express, ground, etc)
+            example: G2
+            type: string
+          order_date:
+            description: Order date including time and timezone
+            example: 2022-04-28 14:56:29+00:00
+            format: date-time
+            type: string
+          order_lines:
+            description: List of products in this order
+            items:
+              $ref: '#/components/schemas/order_line'
+            type: array
+          order_number:
+            description: Order number from OMS
+            example: '1028521085032'
+            type: string
+          other_info:
+            description: Other details
+            items:
+              $ref: '#/components/schemas/order_property'
+            type: array
+          requested_delivery_date:
+            description: Date the package should be delivered
+            example: 2022-05-04 05:00:00+00:00
+            format: date-time
+            type: string
+          requested_shipment_date:
+            description: Date the package should be shipped
+            example: 2022-04-29 15:00:00+00:00
+            format: date-time
+            type: string
+          scac:
+            description: SCAC
+            example: UPSN
+            type: string
+          seller_id:
+            description: Internal ID for seller
+            example: 5d9b63230b782d009720a6cb
+            readOnly: true
+            type: string
+          ship_advice_number:
+            description: Ship advice number from OMS
+            example: '1635740801'
+            type: string
+          ship_node_id:
+            description: Ship node ID
+            example: GD1U
+            type: string
+          vmm_vendor_id:
+            description: VMM vendor for this the order
+            example: '10002101'
+            type: string
+        type: object
+      - $ref: '#/components/schemas/audited_resource'
+    order_address:
+      properties:
+        id:
+          description: Internal order ID composed of order number - ship advice number
+          example: 1028521085032-1635740801
+          readOnly: true
+          type: string
+        shipping_address:
+          $ref: '#/components/schemas/contact_info'
+      type: object
+    order_count:
+      properties:
+        count:
+          description: Count of orders
+          example: 1000
+          type: number
+        seller_id:
+          description: Seller ID
+          example: 5d9b63230b782d009720a6cb
+          type: string
+      type: object
+    order_defect_override:
+      description: Request and response body for GET/POST order defect override
+      properties:
+        created:
+          description: Date this order override was created in UTC.
+          example: 2022-01-05 21:35:41.446000+00:00
+          format: date-time
+          readOnly: true
+          type: string
+        id:
+          description: document id in MongoDb
+          example: 61b78ab942698c10c0013a6f
+          readOnly: true
+          type: string
+        order_number:
+          description: The order number tied to the order defect
+          example: '9173915006786'
+          type: string
+        override_type:
+          description: The desired status
+          enum:
+          - RETURN_RATE
+          - CANCELLATION_RATE
+          - LATE_DELIVERY
+          - CONTACT_RATE
+          example: LATE_DELIVERY
+          type: string
+        ship_advice_number:
+          description: The ship advice number tied to the order defect
+          example: '3041993596'
+          type: string
+        vendor_id:
+          description: vendor management id
+          example: 10002101
+          readOnly: true
+          type: integer
+      required:
+      - order_number
+      - ship_advice_number
+      - override_type
+      type: object
+    order_discount:
+      properties:
+        description:
+          description: Description of this promotion
+          example: RedCard free shipping
+          type: string
+        discount_amount:
+          description: Dollar amount applied to the order for the promotion
+          example: 3
+          format: float
+          type: number
+        promotion_id:
+          description: ID for the promotion
+          example: '10077006'
+          type: string
+        promotion_text:
+          description: Text code for this promotion
+          example: SHIP_ADJ_1
+          type: string
+      type: object
+    order_fulfillment:
+      allOf:
+      - properties:
+          id:
+            description: Unique ID for this order fulfillment
+            example: 5f5ac90fdea83a53f25ea9ff
+            readOnly: true
+            type: string
+          level_of_service:
+            description: Class for the shipment
+            example: G2
+            type: string
+          order_id:
+            description: ID for the order
+            example: 1028521085032-1635740801
+            readOnly: true
+            type: string
+          order_line_number:
+            description: Line number for the items being shipped
+            example: '1'
+            type: string
+          quantity:
+            description: Quantity shipped
+            example: 2
+            format: int64
+            type: integer
+          seller_id:
+            description: ID for the seller
+            example: 5d9b63230b782d009720a6cb
+            readOnly: true
+            type: string
+          shipped_date:
+            description: Date this order was shipped
+            example: 2022-04-28 14:56:29+00:00
+            format: date-time
+            type: string
+          shipping_method:
+            description: Shipping method name
+            example: UPSGround
+            type: string
+          tracking_number:
+            description: Tracking number for this shipment
+            example: 1Z2W4E840308076506
+            type: string
+        required:
+        - order_line_number
+        - quantity
+        - shipped_date
+        - shipping_method
+        - tracking_number
+        type: object
+      - $ref: '#/components/schemas/audited_resource'
+    order_fulfillment_create:
+      properties:
+        level_of_service:
+          description: Class for the shipment
+          example: G2
+          type: string
+        order_line_number:
+          description: Line number for the items being shipped
+          example: '1'
+          type: string
+        quantity:
+          description: Quantity shipped
+          example: 2
+          format: int64
+          type: integer
+        shipped_date:
+          description: Date this order was shipped
+          example: 2022-04-28 14:56:29+00:00
+          format: date-time
+          type: string
+        shipping_method:
+          description: Shipping method name
+          type: string
+        tracking_number:
+          description: Tracking number for this shipment
+          example: 1Z2W4E840308076506
+          type: string
+      required:
+      - order_line_number
+      - quantity
+      - shipped_date
+      - shipping_method
+      - tracking_number
+      type: object
+    order_fulfillment_response:
+      allOf:
+      - $ref: '#/components/schemas/order_fulfillment_update'
+      - $ref: '#/components/schemas/audited_resource'
+    order_fulfillment_update:
+      allOf:
+      - properties:
+          id:
+            description: Unique ID for this order fulfillment
+            example: 5f5ac90fdea83a53f25ea9ff
+            type: string
+        required:
+        - id
+        - order_line_number
+        - quantity
+        - shipped_date
+        - shipping_method
+        - tracking_number
+        type: object
+      - $ref: '#/components/schemas/order_fulfillment_create'
+    order_history:
+      allOf:
+      - $ref: '#/components/schemas/order_status_object'
+      - properties:
+          event_timestamp:
+            description: Timestamp of the order status message
+            example: 2022-04-28 14:56:29+00:00
+            format: date-time
+            readOnly: true
+            type: string
+          id:
+            description: Unique ID for order history
+            example: 5b7db34643063c03ba644e23
+            readOnly: true
+            type: string
+          order_id:
+            description: Internal order ID composed of order number - ship advice
+              number
+            example: 1028521085032-1635740801
+            readOnly: true
+            type: string
+          order_lines:
+            description: List of products in this order
+            items:
+              $ref: '#/components/schemas/order_line_entry'
+            type: array
+          order_number:
+            description: Order number from OMS
+            example: '1028521085032'
+            readOnly: true
+            type: string
+          seller_id:
+            description: Internal ID for seller
+            example: 5d9b63230b782d009720a6cb
+            readOnly: true
+            type: string
+          ship_advice_number:
+            description: Ship advice number from OMS
+            example: '1635740801'
+            readOnly: true
+            type: string
+          ship_node:
+            description: Ship node ID
+            example: GD1U
+            readOnly: true
+            type: string
+        type: object
+      description: History of order status changes
+    order_line:
+      properties:
+        cancellation_reason:
+          $ref: '#/components/schemas/cancellation_reason'
+        discounts:
+          description: List of discounts applied to this order
+          items:
+            $ref: '#/components/schemas/order_discount'
+          readOnly: true
+          type: array
+        external_id:
+          description: Partner SKU value
+          example: 19900-2
+          readOnly: true
+          type: string
+        is_registry_item:
+          description: Flag indicating whether the item was part of a gift registry
+          type: boolean
+        is_two_day_ship:
+          description: Flag indicating if the order is a two day ship order.
+          type: boolean
+        order_line_number:
+          description: Number for this order line
+          example: '1'
+          readOnly: true
+          type: string
+        order_line_statuses:
+          description: List of statuses for each state
+          items:
+            $ref: '#/components/schemas/order_line_status'
+          type: array
+        other_fees:
+          description: Other fees
+          example: 0
+          format: float
+          readOnly: true
+          type: number
+        other_info:
+          description: Other details
+          items:
+            $ref: '#/components/schemas/order_property'
+          readOnly: true
+          type: array
+        quantity:
+          example: 3
+          format: int64
+          readOnly: true
+          type: integer
+        routing:
+          description: Routing ID coming from OMS
+          example: NS
+          readOnly: true
+          type: string
+        tcin:
+          description: Target Corporation Item Number (TCIN) for the item
+          example: '81789642'
+          readOnly: true
+          type: string
+        total_gift_option_price:
+          description: Wrapping costs
+          example: 0
+          format: float
+          readOnly: true
+          type: number
+        total_handling_price:
+          description: Total handling price
+          example: 0
+          format: float
+          readOnly: true
+          type: number
+        total_item_discount:
+          description: Total discount or promo for this item
+          example: 0
+          format: float
+          readOnly: true
+          type: number
+        total_price:
+          description: 'Total price (Must follow: totalPrice = SUM[quantity * unitPrice]
+            + totalShippingPrice + (totalGiftOptionPrice + otherFees - totalOrderDiscount
+            - totalShippingDiscount)) Note: Total price does not include any tax.
+
+            '
+          example: 32.5
+          format: float
+          readOnly: true
+          type: number
+        total_shipping_discount:
+          description: Discount for shipping
+          example: 0
+          format: float
+          readOnly: true
+          type: number
+        total_shipping_price:
+          description: Price for shipping
+          example: 0
+          format: float
+          readOnly: true
+          type: number
+        unit_price:
+          description: Price paid for the product (2 decimal places)
+          example: 10.0
+          format: float
+          readOnly: true
+          type: number
+      type: object
+    order_line_entry:
+      description: line in order history
+      properties:
+        cancellation_code:
+          description: Cancellation Code
+          example: '102'
+          readOnly: true
+          type: string
+        cancellation_reason:
+          description: Reason for a cancellation
+          example: CustomerReturnedItem
+          readOnly: true
+          type: string
+        order_line_number:
+          description: Corresonding order line number for entry
+          example: '1'
+          readOnly: true
+          type: string
+        order_line_statuses:
+          description: Map of order line status and quantity
+          example:
+            ACKNOWLEDGED_BY_SELLER: -1
+            SHIPPED: 1
+          properties:
+            key:
+              $ref: '#/components/schemas/order_status_object'
+            value:
+              type: integer
+          readOnly: true
+        quantity:
+          example: 3
+          format: int64
+          readOnly: true
+          type: integer
+        tcin:
+          description: Target Corporation Item Number (TCIN) for the item
+          example: '81789642'
+          readOnly: true
+          type: string
+      type: object
+    order_line_request:
+      properties:
+        cancellation_reason:
+          $ref: '#/components/schemas/cancellation_reason'
+        order_line_statuses:
+          description: List of statuses for each state
+          items:
+            $ref: '#/components/schemas/order_line_status'
+          type: array
+      type: object
+    order_line_status:
+      properties:
+        quantity:
+          description: Quantity that has this status
+          example: 1
+          format: integer
+          type: number
+        status:
+          description: Status of an line on the order
+          enum:
+          - PENDING
+          - ACKNOWLEDGED_BY_SELLER
+          - SHIPPED
+          - CANCELED
+          example: SHIPPED
+          type: string
+      type: object
+    order_property:
+      properties:
+        name:
+          description: Name of the property
+          example: special_instructions
+          type: string
+        value:
+          description: Value for this property
+          example: This item must be returned within 90 days of the ship date
+          type: string
+      type: object
+    order_status_object:
+      properties:
+        status:
+          description: any order status
+          enum:
+          - PENDING
+          - RELEASED_FOR_SHIPMENT
+          - ACKNOWLEDGED_BY_SELLER
+          - PARTIALLY_SHIPPED
+          - SHIPPED
+          - CANCELED
+          - REFUNDED
+          type: string
+      type: object
+    phone_number:
+      description: Contact phone number
+      properties:
+        number:
+          description: Telephone number
+          example: 555-555-5555
+          type: string
+        type:
+          description: Type of phone
+          enum:
+          - OFFICE
+          - MOBILE
+          example: MOBILE
+          type: string
+      type: object
+    shipping_method:
+      allOf:
+      - properties:
+          carrier:
+            description: carrier name
+            example: USPS
+            type: string
+          id:
+            description: Unique ID for shipping method
+            example: 5f4fbd4c8e2c1e7428dc1611
+            type: string
+          scac:
+            description: SCAC
+            example: USPS
+            type: string
+          service_code:
+            description: Carrier service code
+            example: PM
+            type: string
+          shipping_method:
+            description: Shipping method name, must be unique
+            example: USPSPriorityMail
+            type: string
+        required:
+        - shipping_method
+        - carrier
+        - scac
+        - service_code
+        type: object
+      - $ref: '#/components/schemas/audited_resource'
+      description: Shipping method
+  securitySchemes:
+    bearer_auth:
+      scheme: bearer
+      type: http
+    header_key:
+      in: header
+      name: x-api-key
+      type: apiKey
+    header_seller_id:
+      in: header
+      name: x-seller-id
+      type: apiKey
+    header_token:
+      in: header
+      name: x-seller-token
+      type: apiKey
+    query_key:
+      in: query
+      name: key
+      type: apiKey
+info:
+  description: An API to manage target plus orders.
+  title: seller_orders-v1
+  version: 1.0.0
+openapi: 3.0.3
+paths:
+  /sellers/{seller_id}/order_addresses:
+    get:
+      description: Get the shipping addresses for seller orders.
+      operationId: GetOrderAddresses
+      parameters:
+      - $ref: '#/components/parameters/seller_id'
+      - $ref: '#/components/parameters/page'
+      - $ref: '#/components/parameters/per_page'
+      - $ref: '#/components/parameters/sort'
+      - $ref: '#/components/parameters/api_key'
+      - $ref: '#/components/parameters/x_seller_id'
+      - $ref: '#/components/parameters/seller_token'
+      responses:
+        200:
+          content:
+            application/json:
+              schema:
+                items:
+                  $ref: '#/components/schemas/order_address'
+                type: array
+          description: Returned successfully.
+          headers:
+            Link:
+              $ref: '#/components/headers/Link'
+            X-Total-Count:
+              $ref: '#/components/headers/X-Total-Count'
+        400:
+          $ref: '#/components/responses/400'
+        401:
+          $ref: '#/components/responses/401'
+        403:
+          $ref: '#/components/responses/403'
+        500:
+          $ref: '#/components/responses/500'
+      security:
+      - bearer_auth: []
+        query_key: []
+      - bearer_auth: []
+        header_key: []
+      - header_seller_id: []
+        header_token: []
+      summary: Get order addresses
+      tags:
+      - Orders
+      x-expected_tps: '100'
+      x-incident_priority: P3
+      x-response_time_sla: 100ms
+      x-success_http_code: '200'
+  /sellers/{seller_id}/order_addresses/{order_id}:
+    get:
+      description: Get order addresses by order ID.
+      operationId: GetOrderAddressesByID
+      parameters:
+      - $ref: '#/components/parameters/seller_id'
+      - $ref: '#/components/parameters/order_id'
+      - $ref: '#/components/parameters/api_key'
+      - $ref: '#/components/parameters/x_seller_id'
+      - $ref: '#/components/parameters/seller_token'
+      responses:
+        200:
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/order_address'
+          description: Returned successfully.
+        400:
+          $ref: '#/components/responses/400'
+        401:
+          $ref: '#/components/responses/401'
+        403:
+          $ref: '#/components/responses/403'
+        404:
+          $ref: '#/components/responses/404'
+        500:
+          $ref: '#/components/responses/500'
+      security:
+      - bearer_auth: []
+        query_key: []
+      - bearer_auth: []
+        header_key: []
+      - header_seller_id: []
+        header_token: []
+      summary: Get order address by order ID
+      tags:
+      - Orders
+      x-expected_tps: '100'
+      x-incident_priority: P3
+      x-response_time_sla: 100ms
+      x-success_http_code: '200'
+  /sellers/{seller_id}/order_statuses/{order_id}:
+    put:
+      description: Update an order's status.
+      operationId: UpdateOrderStatus
+      parameters:
+      - $ref: '#/components/parameters/seller_id'
+      - $ref: '#/components/parameters/order_id'
+      - $ref: '#/components/parameters/api_key'
+      - $ref: '#/components/parameters/x_seller_id'
+      - $ref: '#/components/parameters/seller_token'
+      requestBody:
+        content:
+          application/json:
+            example:
+              status: ACKNOWLEDGED_BY_SELLER
+            schema:
+              $ref: '#/components/schemas/order_status_object'
+      responses:
+        200:
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/order_status_object'
+          description: Successful response
+        400:
+          $ref: '#/components/responses/400'
+        401:
+          $ref: '#/components/responses/401'
+        403:
+          $ref: '#/components/responses/403'
+        404:
+          $ref: '#/components/responses/404'
+        500:
+          $ref: '#/components/responses/500'
+      security:
+      - bearer_auth: []
+        query_key: []
+      - bearer_auth: []
+        header_key: []
+      - header_seller_id: []
+        header_token: []
+      summary: Update an order's status
+      tags:
+      - Orders
+      x-expected_tps: '100'
+      x-incident_priority: P3
+      x-response_time_sla: 100ms
+      x-success_http_code: '200'
+  /sellers/{seller_id}/orders:
+    get:
+      description: Search for specific orders using a variety of parameter filters,
+        including order number, order status, and date.
+      operationId: GetOrders
+      parameters:
+      - $ref: '#/components/parameters/seller_id'
+      - $ref: '#/components/parameters/orders_query'
+      - $ref: '#/components/parameters/order_status'
+      - $ref: '#/components/parameters/ship_advice_number'
+      - $ref: '#/components/parameters/order_number_query'
+      - $ref: '#/components/parameters/tcin'
+      - $ref: '#/components/parameters/order_date_query'
+      - $ref: '#/components/parameters/order_requested_shipment_date_query'
+      - $ref: '#/components/parameters/ship_node_id'
+      - $ref: '#/components/parameters/page'
+      - $ref: '#/components/parameters/per_page'
+      - $ref: '#/components/parameters/sort'
+      - $ref: '#/components/parameters/api_key'
+      - $ref: '#/components/parameters/x_seller_id'
+      - $ref: '#/components/parameters/seller_token'
+      responses:
+        200:
+          content:
+            application/json:
+              schema:
+                items:
+                  $ref: '#/components/schemas/order'
+                type: array
+          description: Returned successfully.
+          headers:
+            Link:
+              $ref: '#/components/headers/Link'
+            X-Total-Count:
+              $ref: '#/components/headers/X-Total-Count'
+        400:
+          $ref: '#/components/responses/400'
+        401:
+          $ref: '#/components/responses/401'
+        403:
+          $ref: '#/components/responses/403'
+        500:
+          $ref: '#/components/responses/500'
+      security:
+      - bearer_auth: []
+        query_key: []
+      - bearer_auth: []
+        header_key: []
+      - header_seller_id: []
+        header_token: []
+      summary: List orders for seller
+      tags:
+      - Orders
+      x-expected_tps: '100'
+      x-incident_priority: P3
+      x-response_time_sla: 500ms
+      x-success_http_code: '200'
+  /sellers/{seller_id}/orders/{order_id}:
+    get:
+      description: Get a single order by seller ID and order ID.
+      operationId: GetOrderByID
+      parameters:
+      - $ref: '#/components/parameters/seller_id'
+      - $ref: '#/components/parameters/order_id'
+      - $ref: '#/components/parameters/api_key'
+      - $ref: '#/components/parameters/x_seller_id'
+      - $ref: '#/components/parameters/seller_token'
+      responses:
+        200:
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/order'
+          description: Returned successfully.
+        400:
+          $ref: '#/components/responses/400'
+        401:
+          $ref: '#/components/responses/401'
+        403:
+          $ref: '#/components/responses/403'
+        404:
+          $ref: '#/components/responses/404'
+        500:
+          $ref: '#/components/responses/500'
+      security:
+      - bearer_auth: []
+        query_key: []
+      - bearer_auth: []
+        header_key: []
+      - header_seller_id: []
+        header_token: []
+      summary: Get order for seller
+      tags:
+      - Orders
+      x-expected_tps: '100'
+      x-incident_priority: P3
+      x-response_time_sla: 100ms
+      x-success_http_code: '200'
+  /sellers/{seller_id}/orders/{order_id}/bulk_fulfillments_create:
+    post:
+      description: Create a set of fulfillments for this order.
+      operationId: BulkOrderFulfillmentsCreate
+      parameters:
+      - $ref: '#/components/parameters/seller_id'
+      - $ref: '#/components/parameters/order_id'
+      - $ref: '#/components/parameters/api_key'
+      - $ref: '#/components/parameters/x_seller_id'
+      - $ref: '#/components/parameters/seller_token'
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/bulk_order_fulfillments_create_request'
+      responses:
+        201:
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/bulk_order_fulfillment_response'
+          description: Returned successfully.
+        400:
+          $ref: '#/components/responses/400'
+        401:
+          $ref: '#/components/responses/401'
+        403:
+          $ref: '#/components/responses/403'
+        500:
+          $ref: '#/components/responses/500'
+      security:
+      - bearer_auth: []
+        query_key: []
+      - bearer_auth: []
+        header_key: []
+      - header_seller_id: []
+        header_token: []
+      summary: Create order fulfillments
+      tags:
+      - Order Fulfillments
+      x-expected_tps: '100'
+      x-incident_priority: P3
+      x-response_time_sla: 100ms
+      x-success_http_code: '201'
+  /sellers/{seller_id}/orders/{order_id}/bulk_fulfillments_update:
+    put:
+      description: Update a set of fulfillments for this order.
+      operationId: BulkOrderFulfillmentsUpdate
+      parameters:
+      - $ref: '#/components/parameters/seller_id'
+      - $ref: '#/components/parameters/order_id'
+      - $ref: '#/components/parameters/api_key'
+      - $ref: '#/components/parameters/x_seller_id'
+      - $ref: '#/components/parameters/seller_token'
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/bulk_order_fulfillments_update_request'
+      responses:
+        200:
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/bulk_order_fulfillment_response'
+          description: Returned successfully.
+        400:
+          $ref: '#/components/responses/400'
+        401:
+          $ref: '#/components/responses/401'
+        403:
+          $ref: '#/components/responses/403'
+        500:
+          $ref: '#/components/responses/500'
+      security:
+      - bearer_auth: []
+        query_key: []
+      - bearer_auth: []
+        header_key: []
+      - header_seller_id: []
+        header_token: []
+      summary: Update order fulfillments
+      tags:
+      - Order Fulfillments
+      x-expected_tps: '100'
+      x-incident_priority: P3
+      x-response_time_sla: 100ms
+      x-success_http_code: '200'
+  /sellers/{seller_id}/orders/{order_id}/fulfillments:
+    get:
+      description: Get fulfillment information for this order
+      operationId: GetFulfillment
+      parameters:
+      - $ref: '#/components/parameters/seller_id'
+      - $ref: '#/components/parameters/order_id'
+      - $ref: '#/components/parameters/api_key'
+      - $ref: '#/components/parameters/x_seller_id'
+      - $ref: '#/components/parameters/seller_token'
+      responses:
+        200:
+          content:
+            application/json:
+              schema:
+                items:
+                  $ref: '#/components/schemas/order_fulfillment'
+                type: array
+          description: Returned successfully.
+        400:
+          $ref: '#/components/responses/400'
+        401:
+          $ref: '#/components/responses/401'
+        403:
+          $ref: '#/components/responses/403'
+        404:
+          $ref: '#/components/responses/404'
+        500:
+          $ref: '#/components/responses/500'
+      security:
+      - bearer_auth: []
+        query_key: []
+      - bearer_auth: []
+        header_key: []
+      - header_seller_id: []
+        header_token: []
+      summary: Get order fulfillments
+      tags:
+      - Order Fulfillments
+      x-expected_tps: '100'
+      x-incident_priority: P3
+      x-response_time_sla: 100ms
+      x-success_http_code: '200'
+  /sellers/{seller_id}/orders/{order_id}/order_lines/{order_line_id}:
+    put:
+      description: 'Update an order line. For example, use this endpoint to add a
+        cancellation reason to an existing order line. Note that you cannot set REFUNDED
+        as a line status anymore, and instead must reach out to the Target Plus ops
+        team.
+
+        '
+      operationId: UpdateOrderLines
+      parameters:
+      - $ref: '#/components/parameters/seller_id'
+      - $ref: '#/components/parameters/order_id'
+      - $ref: '#/components/parameters/order_line_id'
+      - $ref: '#/components/parameters/api_key'
+      - $ref: '#/components/parameters/x_seller_id'
+      - $ref: '#/components/parameters/seller_token'
+      requestBody:
+        content:
+          application/json:
+            examples:
+              example-1:
+                $ref: '#/components/examples/OrderLineRequest'
+            schema:
+              $ref: '#/components/schemas/order_line_request'
+      responses:
+        200:
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/order_line'
+          description: Returned successfully.
+        400:
+          $ref: '#/components/responses/400'
+        401:
+          $ref: '#/components/responses/401'
+        403:
+          $ref: '#/components/responses/403'
+        404:
+          $ref: '#/components/responses/404'
+        500:
+          $ref: '#/components/responses/500'
+      security:
+      - bearer_auth: []
+        query_key: []
+      - bearer_auth: []
+        header_key: []
+      - header_seller_id: []
+        header_token: []
+      summary: Update an order line
+      tags:
+      - Orders
+      x-expected_tps: '100'
+      x-incident_priority: P3
+      x-response_time_sla: 100ms
+      x-success_http_code: '200'
+  /shipping_methods:
+    get:
+      description: Get shipping methods. To retrieve all shipping methods in a single
+        call, set per_page parameter to 100.
+      operationId: GetShippingMethods
+      parameters:
+      - $ref: '#/components/parameters/page'
+      - $ref: '#/components/parameters/api_key'
+      - $ref: '#/components/parameters/x_seller_id'
+      - $ref: '#/components/parameters/seller_token'
+      - description: Page size. We recommend setting this value to 100 to ensure all
+          values are returned.
+        in: query
+        name: per_page
+        required: false
+        schema:
+          type: integer
+      - $ref: '#/components/parameters/sort'
+      responses:
+        200:
+          content:
+            application/json:
+              schema:
+                items:
+                  $ref: '#/components/schemas/shipping_method'
+                type: array
+          description: Returned successfully.
+          headers:
+            Link:
+              $ref: '#/components/headers/Link'
+            X-Total-Count:
+              $ref: '#/components/headers/X-Total-Count'
+        400:
+          $ref: '#/components/responses/400'
+        401:
+          $ref: '#/components/responses/401'
+        403:
+          $ref: '#/components/responses/403'
+        500:
+          $ref: '#/components/responses/500'
+      security:
+      - bearer_auth: []
+        query_key: []
+      - bearer_auth: []
+        header_key: []
+      - header_seller_id: []
+        header_token: []
+      summary: Get shipping methods
+      tags:
+      - Shipping Methods
+      x-expected_tps: '100'
+      x-incident_priority: P3
+      x-response_time_sla: 100ms
+      x-success_http_code: '200'
+security:
+- query_key: []
+- header_key: []
+servers:
+- description: External - production
+  url: https://api.target.com/seller_orders/v1
+- description: External - stage
+  url: https://stage-api.target.com/seller_orders/v1
+tags:
+- description: Endpoints to view and create orders information.
+  name: Orders
+- description: Endpoints to retrieve a list of all standard shipping methods for a
+    seller, create new shipping methods, and maintain existing shipping methods.
+  name: Shipping Methods

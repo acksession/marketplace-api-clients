@@ -1,0 +1,28 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "target-taxonomy-client"
+version = "2.0.0"
+description = "Target Plus Item Taxonomies v2 — generated Python client (categories + attributes)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "Proprietary" }
+authors = [{ name = "Acksession", email = "engineering@acksession.com" }]
+dependencies = [
+    "certifi>=14.05.14",
+    "six>=1.10",
+    "python-dateutil>=2.5.3",
+    "urllib3>=1.25.3",
+]
+
+[project.urls]
+Homepage = "https://github.com/acksession/marketplace-api-clients"
+Source = "https://github.com/acksession/marketplace-api-clients/tree/main/target/taxonomy"
+
+[tool.hatch.build.targets.wheel]
+packages = ["target_taxonomy_client"]
+
+[tool.hatch.build.targets.sdist]
+include = ["target_taxonomy_client", "README.md"]
