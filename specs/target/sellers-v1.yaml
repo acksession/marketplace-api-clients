@@ -4926,12 +4926,6 @@ parameters:
     name: after_offset
     required: false
     type: boolean
-  api_key:
-    description: developer.target.com API key
-    in: header
-    name: x-api-key
-    required: true
-    type: string
   approval_status:
     in: body
     name: approval_status
@@ -6019,12 +6013,6 @@ parameters:
     required: true
     schema:
       $ref: '#/definitions/seller_status_object'
-  seller_token:
-    description: Unique token for a seller; used to interact with Target externally
-    in: header
-    name: x-seller-token
-    required: true
-    type: string
   seller_user:
     description: Seller user object
     in: body
@@ -6296,12 +6284,6 @@ parameters:
     name: vmm_id
     required: false
     type: integer
-  x_seller_id:
-    description: Unique ID for a seller
-    in: header
-    name: x-seller-id
-    required: true
-    type: string
 paths:
   /protected_legalizations:
     get:
@@ -6312,9 +6294,6 @@ paths:
       - $ref: '#/parameters/sort'
       - $ref: '#/parameters/legalization_type_query'
       - $ref: '#/parameters/attribute_id_query'
-      - $ref: '#/parameters/api_key'
-      - $ref: '#/parameters/x_seller_id'
-      - $ref: '#/parameters/seller_token'
       responses:
         400: &id078
           description: Request is invalid. See response body for details.
@@ -6362,9 +6341,6 @@ paths:
       description: Get distribution centers by seller ID.
       parameters:
       - $ref: '#/parameters/seller_id'
-      - $ref: '#/parameters/api_key'
-      - $ref: '#/parameters/x_seller_id'
-      - $ref: '#/parameters/seller_token'
       responses:
         200:
           description: Returned successfully.
@@ -6391,9 +6367,6 @@ paths:
       parameters:
       - $ref: '#/parameters/seller_id'
       - $ref: '#/parameters/distribution_center_id'
-      - $ref: '#/parameters/api_key'
-      - $ref: '#/parameters/x_seller_id'
-      - $ref: '#/parameters/seller_token'
       responses:
         200:
           description: Returned successfully.
@@ -6417,9 +6390,6 @@ paths:
       parameters:
       - $ref: '#/parameters/seller_id'
       - $ref: '#/parameters/distribution_center_id'
-      - $ref: '#/parameters/api_key'
-      - $ref: '#/parameters/x_seller_id'
-      - $ref: '#/parameters/seller_token'
       responses:
         200:
           description: Returned successfully.
@@ -6450,9 +6420,6 @@ paths:
       - $ref: '#/parameters/seller_id'
       - $ref: '#/parameters/distribution_center_id'
       - $ref: '#/parameters/ship_node_id'
-      - $ref: '#/parameters/api_key'
-      - $ref: '#/parameters/x_seller_id'
-      - $ref: '#/parameters/seller_token'
       responses:
         200:
           description: Returned successfully.
@@ -6479,9 +6446,6 @@ paths:
       - $ref: '#/parameters/per_page'
       - $ref: '#/parameters/sort'
       - $ref: '#/parameters/legalization_type_query'
-      - $ref: '#/parameters/api_key'
-      - $ref: '#/parameters/x_seller_id'
-      - $ref: '#/parameters/seller_token'
       responses:
         400: *id078
         401: *id079
@@ -6508,9 +6472,6 @@ paths:
       parameters:
       - $ref: '#/parameters/seller_id'
       - $ref: '#/parameters/product_id'
-      - $ref: '#/parameters/api_key'
-      - $ref: '#/parameters/x_seller_id'
-      - $ref: '#/parameters/seller_token'
       responses:
         200:
           description: Returned successfully.
@@ -6534,9 +6495,6 @@ paths:
       - $ref: '#/parameters/seller_id'
       - $ref: '#/parameters/product_id'
       - $ref: '#/parameters/product_price'
-      - $ref: '#/parameters/api_key'
-      - $ref: '#/parameters/x_seller_id'
-      - $ref: '#/parameters/seller_token'
       responses:
         200:
           description: Updated successfully.
@@ -6583,7 +6541,6 @@ paths:
       - $ref: '#/parameters/external_ids'
       - $ref: '#/parameters/error_severity_with_warning'
       - $ref: '#/parameters/parent_id'
-      - $ref: '#/parameters/api_key'
       responses:
         200:
           description: Returned successfully.
@@ -6616,9 +6573,6 @@ paths:
     get:
       description: Get a product logistics.
       parameters:
-      - $ref: '#/parameters/api_key'
-      - $ref: '#/parameters/x_seller_id'
-      - $ref: '#/parameters/seller_token'
       - $ref: '#/parameters/seller_id'
       - $ref: '#/parameters/product_id'
       responses:
@@ -6643,9 +6597,6 @@ paths:
         not create new versions of the product [fulfillment.is_add_on, fulfillment.two_day_shipping_eligible,
         shipping_exclusion, seller_return_policy].
       parameters:
-      - $ref: '#/parameters/api_key'
-      - $ref: '#/parameters/x_seller_id'
-      - $ref: '#/parameters/seller_token'
       - $ref: '#/parameters/seller_id'
       - $ref: '#/parameters/product_id'
       - $ref: '#/parameters/product_logistics'
@@ -6677,9 +6628,6 @@ paths:
       - $ref: '#/parameters/page'
       - $ref: '#/parameters/per_page'
       - $ref: '#/parameters/sort'
-      - $ref: '#/parameters/api_key'
-      - $ref: '#/parameters/x_seller_id'
-      - $ref: '#/parameters/seller_token'
       responses:
         200:
           description: Returned successfully.
@@ -6706,9 +6654,6 @@ paths:
       parameters:
       - $ref: '#/parameters/seller_id'
       - $ref: '#/parameters/product_return_id'
-      - $ref: '#/parameters/api_key'
-      - $ref: '#/parameters/x_seller_id'
-      - $ref: '#/parameters/seller_token'
       responses:
         200:
           description: Returned successfully.
@@ -6746,9 +6691,6 @@ paths:
       - $ref: '#/parameters/page'
       - $ref: '#/parameters/per_page'
       - $ref: '#/parameters/sort'
-      - $ref: '#/parameters/api_key'
-      - $ref: '#/parameters/x_seller_id'
-      - $ref: '#/parameters/seller_token'
       responses:
         200:
           description: Returned successfully.
@@ -6777,9 +6719,6 @@ paths:
       parameters:
       - $ref: '#/parameters/seller_id'
       - $ref: '#/parameters/bulk_request_product_variation'
-      - $ref: '#/parameters/api_key'
-      - $ref: '#/parameters/x_seller_id'
-      - $ref: '#/parameters/seller_token'
       responses:
         207:
           description: Request successful. See response for individual status codes.
@@ -6816,9 +6755,6 @@ paths:
       parameters:
       - $ref: '#/parameters/seller_id'
       - $ref: '#/parameters/product'
-      - $ref: '#/parameters/api_key'
-      - $ref: '#/parameters/x_seller_id'
-      - $ref: '#/parameters/seller_token'
       responses:
         201:
           description: Created successfully.
@@ -6843,9 +6779,6 @@ paths:
       - $ref: '#/parameters/product_id'
       - $ref: '#/parameters/expand_products'
       - $ref: '#/parameters/fields'
-      - $ref: '#/parameters/api_key'
-      - $ref: '#/parameters/x_seller_id'
-      - $ref: '#/parameters/seller_token'
       responses:
         200:
           description: Returned successfully.
@@ -6870,9 +6803,6 @@ paths:
       - $ref: '#/parameters/seller_id'
       - $ref: '#/parameters/product_id'
       - $ref: '#/parameters/product'
-      - $ref: '#/parameters/api_key'
-      - $ref: '#/parameters/x_seller_id'
-      - $ref: '#/parameters/seller_token'
       responses:
         200:
           description: Updated successfully.
@@ -6896,9 +6826,6 @@ paths:
       parameters:
       - $ref: '#/parameters/seller_id'
       - $ref: '#/parameters/product_id'
-      - $ref: '#/parameters/api_key'
-      - $ref: '#/parameters/x_seller_id'
-      - $ref: '#/parameters/seller_token'
       responses:
         200:
           description: Returned successfully.
@@ -6926,9 +6853,6 @@ paths:
       parameters:
       - $ref: '#/parameters/seller_id'
       - $ref: '#/parameters/product_id'
-      - $ref: '#/parameters/api_key'
-      - $ref: '#/parameters/x_seller_id'
-      - $ref: '#/parameters/seller_token'
       requestBody:
         content:
           application/json:
@@ -6960,9 +6884,6 @@ paths:
       - $ref: '#/parameters/seller_id'
       - $ref: '#/parameters/product_id'
       - $ref: '#/parameters/distribution_center_id'
-      - $ref: '#/parameters/api_key'
-      - $ref: '#/parameters/x_seller_id'
-      - $ref: '#/parameters/seller_token'
       responses:
         200:
           description: Returned successfully.
@@ -6987,9 +6908,6 @@ paths:
       - $ref: '#/parameters/product_id'
       - $ref: '#/parameters/distribution_center_id'
       - $ref: '#/parameters/product_quantity'
-      - $ref: '#/parameters/api_key'
-      - $ref: '#/parameters/x_seller_id'
-      - $ref: '#/parameters/seller_token'
       responses:
         200:
           description: Updated successfully.
@@ -7016,9 +6934,6 @@ paths:
       - $ref: '#/parameters/product_id'
       - $ref: '#/parameters/product_status_id'
       - $ref: '#/parameters/product_status_update'
-      - $ref: '#/parameters/api_key'
-      - $ref: '#/parameters/x_seller_id'
-      - $ref: '#/parameters/seller_token'
       responses:
         200:
           description: Updated successfully.
@@ -7044,9 +6959,6 @@ paths:
       parameters:
       - $ref: '#/parameters/seller_id'
       - $ref: '#/parameters/product_id'
-      - $ref: '#/parameters/api_key'
-      - $ref: '#/parameters/x_seller_id'
-      - $ref: '#/parameters/seller_token'
       responses:
         200:
           description: Updated successfully.
@@ -7085,9 +6997,6 @@ paths:
         name: per_page
         required: false
         type: integer
-      - $ref: '#/parameters/api_key'
-      - $ref: '#/parameters/x_seller_id'
-      - $ref: '#/parameters/seller_token'
       responses:
         200:
           description: Returned successfully.
@@ -7126,9 +7035,6 @@ paths:
       - $ref: '#/parameters/created_by'
       - $ref: '#/parameters/page'
       - $ref: '#/parameters/per_page'
-      - $ref: '#/parameters/api_key'
-      - $ref: '#/parameters/x_seller_id'
-      - $ref: '#/parameters/seller_token'
       responses:
         400: *id078
         401: *id079
@@ -7158,9 +7064,6 @@ paths:
       - $ref: '#/parameters/seller_id'
       - $ref: '#/parameters/report_request_form'
       - $ref: '#/parameters/report_input_form'
-      - $ref: '#/parameters/api_key'
-      - $ref: '#/parameters/x_seller_id'
-      - $ref: '#/parameters/seller_token'
       responses:
         201:
           description: Created successfully.
@@ -7183,9 +7086,6 @@ paths:
       parameters:
       - $ref: '#/parameters/seller_id'
       - $ref: '#/parameters/report_request_id'
-      - $ref: '#/parameters/api_key'
-      - $ref: '#/parameters/x_seller_id'
-      - $ref: '#/parameters/seller_token'
       responses:
         204:
           description: Report request placed in a terminal state. If not COMPLETE,
@@ -7224,9 +7124,6 @@ paths:
       parameters:
       - $ref: '#/parameters/seller_id'
       - $ref: '#/parameters/report_request_id'
-      - $ref: '#/parameters/api_key'
-      - $ref: '#/parameters/x_seller_id'
-      - $ref: '#/parameters/seller_token'
       responses:
         400: *id078
         401: *id079
@@ -7259,9 +7156,6 @@ paths:
       - $ref: '#/parameters/page'
       - $ref: '#/parameters/per_page'
       - $ref: '#/parameters/sort'
-      - $ref: '#/parameters/api_key'
-      - $ref: '#/parameters/x_seller_id'
-      - $ref: '#/parameters/seller_token'
       responses:
         200:
           description: Returned successfully.
@@ -7288,9 +7182,6 @@ paths:
       parameters:
       - $ref: '#/parameters/seller_id'
       - $ref: '#/parameters/return_dispute_id'
-      - $ref: '#/parameters/api_key'
-      - $ref: '#/parameters/x_seller_id'
-      - $ref: '#/parameters/seller_token'
       responses:
         200:
           description: Returned successfully.
@@ -7314,9 +7205,6 @@ paths:
       parameters:
       - $ref: '#/parameters/seller_id'
       - $ref: '#/parameters/return_policy_status_query'
-      - $ref: '#/parameters/api_key'
-      - $ref: '#/parameters/x_seller_id'
-      - $ref: '#/parameters/seller_token'
       responses:
         200:
           description: Returned successfully.
@@ -7345,6 +7233,23 @@ produces:
 schemes:
 - https
 swagger: '2.0'
+securityDefinitions:
+  header_key:
+    type: apiKey
+    in: header
+    name: x-api-key
+  header_seller_id:
+    type: apiKey
+    in: header
+    name: x-seller-id
+  header_token:
+    type: apiKey
+    in: header
+    name: x-seller-token
+security:
+- header_key: []
+  header_seller_id: []
+  header_token: []
 tags:
 - description: Endpoints for distribution centers by seller. A distribution center
     stores a product before it's processed and distributed as part of a shipment.

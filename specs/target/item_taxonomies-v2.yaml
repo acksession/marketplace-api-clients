@@ -717,12 +717,6 @@ info:
   title: item_taxonomies-v2
   version: 2.0.0
 parameters:
-  api_key:
-    description: developer.target.com API key
-    in: header
-    name: x-api-key
-    required: true
-    type: string
   assignment:
     description: Assignment object
     in: body
@@ -1013,7 +1007,6 @@ paths:
       - $ref: '#/parameters/page'
       - $ref: '#/parameters/per_page'
       - $ref: '#/parameters/sort'
-      - $ref: '#/parameters/api_key'
       responses:
         200:
           description: Returned successfully.
@@ -1048,7 +1041,6 @@ paths:
       description: Get assignment by id.
       parameters:
       - $ref: '#/parameters/assignment_id'
-      - $ref: '#/parameters/api_key'
       responses:
         200: &id026
           description: Returned successfully.
@@ -1080,7 +1072,6 @@ paths:
       - $ref: '#/parameters/page'
       - $ref: '#/parameters/per_page'
       - $ref: '#/parameters/sort'
-      - $ref: '#/parameters/api_key'
       responses:
         200:
           description: Returned successfully.
@@ -1103,7 +1094,6 @@ paths:
       description: Get attribute value by id.
       parameters:
       - $ref: '#/parameters/attribute_value_id'
-      - $ref: '#/parameters/api_key'
       responses:
         200: &id028
           description: Returned successfully.
@@ -1132,7 +1122,6 @@ paths:
       - $ref: '#/parameters/page'
       - $ref: '#/parameters/per_page'
       - $ref: '#/parameters/sort'
-      - $ref: '#/parameters/api_key'
       responses:
         200:
           description: Returned successfully.
@@ -1155,7 +1144,6 @@ paths:
       description: Get attribute by id.
       parameters:
       - $ref: '#/parameters/attribute_id'
-      - $ref: '#/parameters/api_key'
       responses:
         200: &id027
           description: Returned successfully.
@@ -1181,7 +1169,6 @@ paths:
       - $ref: '#/parameters/value_id_query'
       - $ref: '#/parameters/page'
       - $ref: '#/parameters/per_page'
-      - $ref: '#/parameters/api_key'
       responses:
         200:
           description: Returned successfully.
@@ -1204,7 +1191,6 @@ paths:
       description: Get item by tcin.
       parameters:
       - $ref: '#/parameters/tcin'
-      - $ref: '#/parameters/api_key'
       responses:
         200: &id029
           description: Returned successfully.
@@ -1236,7 +1222,6 @@ paths:
       - $ref: '#/parameters/page'
       - $ref: '#/parameters/per_page'
       - $ref: '#/parameters/sort'
-      - $ref: '#/parameters/api_key'
       responses:
         200:
           description: Returned successfully.
@@ -1259,7 +1244,6 @@ paths:
       description: Get taxonomy by id.
       parameters:
       - $ref: '#/parameters/taxonomy_id'
-      - $ref: '#/parameters/api_key'
       responses:
         200: &id030
           description: Returned successfully.
@@ -1289,7 +1273,6 @@ paths:
       - $ref: '#/parameters/page'
       - $ref: '#/parameters/per_page'
       - $ref: '#/parameters/sort'
-      - $ref: '#/parameters/api_key'
       responses:
         200:
           description: Returned successfully.
@@ -1312,7 +1295,6 @@ paths:
       description: Get attribute value group by id.
       parameters:
       - $ref: '#/parameters/value_group_id'
-      - $ref: '#/parameters/api_key'
       responses:
         200: &id031
           description: Returned successfully.
@@ -1342,6 +1324,13 @@ produces:
 schemes:
 - https
 swagger: '2.0'
+securityDefinitions:
+  header_key:
+    type: apiKey
+    in: header
+    name: x-api-key
+security:
+- header_key: []
 tags:
 - description: Structural elements for the product taxonomy
   name: Taxonomy

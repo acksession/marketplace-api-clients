@@ -44,3 +44,9 @@ Thumbs.db
 .ruff_cache/
 
 dist/
+
+# local scratch / debug
+test.py
+scratch.py
+bash.exe.stackdump
+nul

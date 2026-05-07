@@ -19,13 +19,6 @@ components:
       schema:
         type: integer
   parameters:
-    api_key:
-      description: developer.target.com API key
-      in: header
-      name: x-api-key
-      required: true
-      schema:
-        type: string
     order_date_query:
       description: 'Filter by order_date range using ISO 8601 time interval format:
         start/end. Example: 2017-02-04T12:34:45Z/2017-02-03T12:34:45Z. If start or
@@ -135,13 +128,6 @@ components:
       schema:
         example: 5f4fbd4c8e2c1e7428dc1611
         type: string
-    seller_token:
-      description: Unique token for a seller; used to interact with Target externally
-      in: header
-      name: x-seller-token
-      required: true
-      schema:
-        type: string
     ship_advice_number:
       description: Ship advice number
       in: query
@@ -182,13 +168,6 @@ components:
       required: false
       schema:
         example: '12345678'
-        type: string
-    x_seller_id:
-      description: Unique ID for a seller
-      in: header
-      name: x-seller-id
-      required: true
-      schema:
         type: string
   responses:
     400:
@@ -935,9 +914,6 @@ paths:
       - $ref: '#/components/parameters/page'
       - $ref: '#/components/parameters/per_page'
       - $ref: '#/components/parameters/sort'
-      - $ref: '#/components/parameters/api_key'
-      - $ref: '#/components/parameters/x_seller_id'
-      - $ref: '#/components/parameters/seller_token'
       responses:
         200:
           content:
@@ -981,9 +957,6 @@ paths:
       parameters:
       - $ref: '#/components/parameters/seller_id'
       - $ref: '#/components/parameters/order_id'
-      - $ref: '#/components/parameters/api_key'
-      - $ref: '#/components/parameters/x_seller_id'
-      - $ref: '#/components/parameters/seller_token'
       responses:
         200:
           content:
@@ -1022,9 +995,6 @@ paths:
       parameters:
       - $ref: '#/components/parameters/seller_id'
       - $ref: '#/components/parameters/order_id'
-      - $ref: '#/components/parameters/api_key'
-      - $ref: '#/components/parameters/x_seller_id'
-      - $ref: '#/components/parameters/seller_token'
       requestBody:
         content:
           application/json:
@@ -1081,9 +1051,6 @@ paths:
       - $ref: '#/components/parameters/page'
       - $ref: '#/components/parameters/per_page'
       - $ref: '#/components/parameters/sort'
-      - $ref: '#/components/parameters/api_key'
-      - $ref: '#/components/parameters/x_seller_id'
-      - $ref: '#/components/parameters/seller_token'
       responses:
         200:
           content:
@@ -1127,9 +1094,6 @@ paths:
       parameters:
       - $ref: '#/components/parameters/seller_id'
       - $ref: '#/components/parameters/order_id'
-      - $ref: '#/components/parameters/api_key'
-      - $ref: '#/components/parameters/x_seller_id'
-      - $ref: '#/components/parameters/seller_token'
       responses:
         200:
           content:
@@ -1168,9 +1132,6 @@ paths:
       parameters:
       - $ref: '#/components/parameters/seller_id'
       - $ref: '#/components/parameters/order_id'
-      - $ref: '#/components/parameters/api_key'
-      - $ref: '#/components/parameters/x_seller_id'
-      - $ref: '#/components/parameters/seller_token'
       requestBody:
         content:
           application/json:
@@ -1212,9 +1173,6 @@ paths:
       parameters:
       - $ref: '#/components/parameters/seller_id'
       - $ref: '#/components/parameters/order_id'
-      - $ref: '#/components/parameters/api_key'
-      - $ref: '#/components/parameters/x_seller_id'
-      - $ref: '#/components/parameters/seller_token'
       requestBody:
         content:
           application/json:
@@ -1256,9 +1214,6 @@ paths:
       parameters:
       - $ref: '#/components/parameters/seller_id'
       - $ref: '#/components/parameters/order_id'
-      - $ref: '#/components/parameters/api_key'
-      - $ref: '#/components/parameters/x_seller_id'
-      - $ref: '#/components/parameters/seller_token'
       responses:
         200:
           content:
@@ -1305,9 +1260,6 @@ paths:
       - $ref: '#/components/parameters/seller_id'
       - $ref: '#/components/parameters/order_id'
       - $ref: '#/components/parameters/order_line_id'
-      - $ref: '#/components/parameters/api_key'
-      - $ref: '#/components/parameters/x_seller_id'
-      - $ref: '#/components/parameters/seller_token'
       requestBody:
         content:
           application/json:
@@ -1354,9 +1306,6 @@ paths:
       operationId: GetShippingMethods
       parameters:
       - $ref: '#/components/parameters/page'
-      - $ref: '#/components/parameters/api_key'
-      - $ref: '#/components/parameters/x_seller_id'
-      - $ref: '#/components/parameters/seller_token'
       - description: Page size. We recommend setting this value to 100 to ensure all
           values are returned.
         in: query

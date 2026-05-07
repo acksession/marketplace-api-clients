@@ -4,17 +4,17 @@ build-backend = "hatchling.build"
 
 [project]
 name = "target-orders-client"
-version = "1.0.0"
+version = "2.0.0"
 description = "Target Plus Seller Orders v1 — generated Python client"
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "Proprietary" }
 authors = [{ name = "Acksession", email = "engineering@acksession.com" }]
 dependencies = [
-    "certifi>=14.05.14",
-    "six>=1.10",
-    "python-dateutil>=2.5.3",
-    "urllib3>=1.25.3",
+    "urllib3>=2.1.0,<3.0.0",
+    "python-dateutil>=2.8.2",
+    "pydantic>=2.11",
+    "typing-extensions>=4.7.1",
 ]
 
 [project.urls]
