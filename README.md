@@ -16,9 +16,9 @@ marketplace-api-clients/
 
 | Marketplace | Package | Path | Spec | Latest tag |
 |---|---|---|---|---|
-| Target | `target-orders-client` | [`target/orders`](./target/orders) | `seller_orders-v1` | `target-orders-v1.0.0` |
-| Target | `target-sellers-client` | [`target/sellers`](./target/sellers) | `sellers-v1` | `target-sellers-v1.0.0` |
-| Target | `target-taxonomy-client` | [`target/taxonomy`](./target/taxonomy) | `item_taxonomies-v2` | `target-taxonomy-v2.0.0` |
+| Target | `target-orders-client` | [`target/orders`](./target/orders) | `seller_orders-v1` | `target-orders-v2.0.0` |
+| Target | `target-sellers-client` | [`target/sellers`](./target/sellers) | `sellers-v1` | `target-sellers-v2.0.0` |
+| Target | `target-taxonomy-client` | [`target/taxonomy`](./target/taxonomy) | `item_taxonomies-v2` | `target-taxonomy-v3.0.0` |
 
 Coming: eBay, Amazon SP-API, Mirakl, Walmart.
 
@@ -26,7 +26,7 @@ Coming: eBay, Amazon SP-API, Mirakl, Walmart.
 
 `<marketplace>-<package>-v<semver>`. Examples:
 
-- `target-orders-v1.0.0`
+- `target-orders-v2.0.0`
 - `target-sellers-v1.1.0`
 - `ebay-sell-fulfillment-v2.0.0`
 - `amazon-spapi-v3.0.0`
@@ -35,12 +35,12 @@ Coming: eBay, Amazon SP-API, Mirakl, Walmart.
 
 ```bash
 # uv
-uv add "target-orders-client   @ git+https://github.com/acksession/marketplace-api-clients.git@target-orders-v1.0.0#subdirectory=target/orders"
-uv add "target-sellers-client  @ git+https://github.com/acksession/marketplace-api-clients.git@target-sellers-v1.0.0#subdirectory=target/sellers"
-uv add "target-taxonomy-client @ git+https://github.com/acksession/marketplace-api-clients.git@target-taxonomy-v2.0.0#subdirectory=target/taxonomy"
+uv add "target-orders-client   @ git+https://github.com/acksession/marketplace-api-clients.git@target-orders-v2.0.0#subdirectory=target/orders"
+uv add "target-sellers-client  @ git+https://github.com/acksession/marketplace-api-clients.git@target-sellers-v2.0.0#subdirectory=target/sellers"
+uv add "target-taxonomy-client @ git+https://github.com/acksession/marketplace-api-clients.git@target-taxonomy-v3.0.0#subdirectory=target/taxonomy"
 
 # pip
-pip install "target-orders-client @ git+https://github.com/acksession/marketplace-api-clients.git@target-orders-v1.0.0#subdirectory=target/orders"
+pip install "target-orders-client @ git+https://github.com/acksession/marketplace-api-clients.git@target-orders-v2.0.0#subdirectory=target/orders"
 ```
 
 ## pyproject.toml snippet
@@ -48,9 +48,9 @@ pip install "target-orders-client @ git+https://github.com/acksession/marketplac
 ```toml
 [project]
 dependencies = [
-    "target-orders-client   @ git+https://github.com/acksession/marketplace-api-clients.git@target-orders-v1.0.0#subdirectory=target/orders",
-    "target-sellers-client  @ git+https://github.com/acksession/marketplace-api-clients.git@target-sellers-v1.0.0#subdirectory=target/sellers",
-    "target-taxonomy-client @ git+https://github.com/acksession/marketplace-api-clients.git@target-taxonomy-v2.0.0#subdirectory=target/taxonomy",
+    "target-orders-client   @ git+https://github.com/acksession/marketplace-api-clients.git@target-orders-v2.0.0#subdirectory=target/orders",
+    "target-sellers-client  @ git+https://github.com/acksession/marketplace-api-clients.git@target-sellers-v2.0.0#subdirectory=target/sellers",
+    "target-taxonomy-client @ git+https://github.com/acksession/marketplace-api-clients.git@target-taxonomy-v3.0.0#subdirectory=target/taxonomy",
 ]
 ```
 
